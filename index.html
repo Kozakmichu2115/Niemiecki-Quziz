@@ -1,0 +1,2034 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz Niemieckie Wydarzenia Kulturalne | Michał Frąckowiak</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        :root {
+            --primary: #8A2BE2;
+            --secondary: #4B0082;
+            --accent: #FF1493;
+            --success: #00CED1;
+            --dark: #0f0c29;
+            --darker: #0a081c;
+            --light: #ffffff;
+            --gray: #b0b0b0;
+            --transition: all 0.5s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            --shadow: 0 25px 50px rgba(0, 0, 0, 0.4);
+            --glow: 0 0 20px rgba(138, 43, 226, 0.5);
+        }
+
+        body {
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            color: var(--light);
+            min-height: 100vh;
+            padding: 20px;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(circle at 20% 80%, rgba(138, 43, 226, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(75, 0, 130, 0.2) 0%, transparent 50%),
+                radial-gradient(circle at 40% 40%, rgba(255, 20, 147, 0.15) 0%, transparent 50%);
+            z-index: -2;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Header Styles */
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+            padding: 50px 20px;
+            position: relative;
+            animation: fadeInDown 1.2s ease;
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        h1 {
+            font-size: 4rem;
+            font-weight: 900;
+            margin-bottom: 20px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--accent), var(--success));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+            letter-spacing: -1px;
+            line-height: 1.1;
+            position: relative;
+        }
+
+        h1::after {
+            content: '';
+            position: absolute;
+            bottom: -15px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 200px;
+            height: 4px;
+            background: linear-gradient(90deg, transparent, var(--success), transparent);
+            border-radius: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.5rem;
+            color: var(--gray);
+            margin-bottom: 15px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            font-weight: 300;
+            line-height: 1.6;
+        }
+
+        .author {
+            font-size: 1.2rem;
+            color: var(--success);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            margin-top: 20px;
+            display: inline-block;
+            padding: 8px 20px;
+            background: rgba(0, 206, 209, 0.1);
+            border-radius: 30px;
+            border: 1px solid rgba(0, 206, 209, 0.3);
+            backdrop-filter: blur(10px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(138, 43, 226, 0.1);
+            border-radius: 30px;
+            animation: float 8s ease-in-out infinite;
+            backdrop-filter: blur(5px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .floating-element:nth-child(1) {
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+            background: rgba(255, 20, 147, 0.1);
+        }
+
+        .floating-element:nth-child(2) {
+            top: 20%;
+            right: 10%;
+            animation-delay: 1.5s;
+            width: 80px;
+            height: 80px;
+            background: rgba(0, 206, 209, 0.1);
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 30%;
+            left: 10%;
+            animation-delay: 3s;
+            width: 150px;
+            height: 150px;
+            background: rgba(75, 0, 130, 0.1);
+        }
+
+        /* Quiz Container */
+        .quiz-container {
+            background: rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(25px);
+            border-radius: 30px;
+            padding: 50px;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+            min-height: 650px;
+            transform-style: preserve-3d;
+            perspective: 1000px;
+        }
+
+        .quiz-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary), var(--accent), var(--success));
+            background-size: 400% 400%;
+            animation: gradientShift 3s ease infinite;
+            box-shadow: var(--glow);
+        }
+
+        /* Section Styles */
+        .quiz-section {
+            display: none;
+            animation: fadeIn 0.8s ease;
+        }
+
+        .quiz-section.active {
+            display: block;
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 25px;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            position: relative;
+        }
+
+        .section-header::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 150px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), transparent);
+        }
+
+        .section-icon {
+            font-size: 4rem;
+            margin-right: 25px;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            filter: drop-shadow(0 10px 20px rgba(138, 43, 226, 0.5));
+            animation: bounce 3s infinite;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            font-family: 'Montserrat', sans-serif;
+            color: var(--light);
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            letter-spacing: -1px;
+        }
+
+        /* User Info Form */
+        .user-info-form {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--light);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            color: var(--light);
+            font-size: 1.1rem;
+            transition: var(--transition);
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(138, 43, 226, 0.3);
+        }
+
+        /* Question Styles */
+        .question {
+            margin-bottom: 35px;
+            padding: 30px;
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 20px;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border-left: 6px solid var(--primary);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+        }
+
+        .question:hover {
+            background: rgba(0, 0, 0, 0.4);
+            transform: translateX(10px) rotateY(5deg);
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            line-height: 1.6;
+            color: var(--light);
+            position: relative;
+            z-index: 2;
+        }
+
+        /* Options Styles */
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 15px;
+        }
+
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 20px 25px;
+            background: rgba(255, 255, 255, 0.07);
+            border-radius: 18px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+            border: 2px solid transparent;
+            transform-style: preserve-3d;
+            perspective: 500px;
+        }
+
+        .option::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: 0.6s;
+        }
+
+        .option:hover::before {
+            left: 100%;
+        }
+
+        .option:hover {
+            background: rgba(255, 255, 255, 0.12);
+            transform: translateY(-5px) rotateY(5deg);
+            border-color: rgba(138, 43, 226, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.25);
+        }
+
+        .option.selected {
+            background: rgba(138, 43, 226, 0.2);
+            border-color: var(--primary);
+            transform: translateY(-5px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(138, 43, 226, 0.3);
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            cursor: pointer;
+            position: relative;
+            z-index: 2;
+        }
+
+        .option-letter {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 45px;
+            height: 45px;
+            background: var(--primary);
+            border-radius: 14px;
+            margin-right: 20px;
+            font-weight: bold;
+            font-size: 1.3rem;
+            transition: var(--transition);
+            box-shadow: 0 8px 20px rgba(138, 43, 226, 0.4);
+            transform-style: preserve-3d;
+        }
+
+        .option:hover .option-letter {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 12px 25px rgba(138, 43, 226, 0.5);
+        }
+
+        .option.selected .option-letter {
+            background: var(--secondary);
+            transform: scale(1.15);
+        }
+
+        /* Navigation Buttons */
+        .navigation-buttons {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 50px;
+        }
+
+        .btn {
+            padding: 18px 35px;
+            border: none;
+            border-radius: 18px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            font-family: 'Montserrat', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transform-style: preserve-3d;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: 0.6s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn-next {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+        }
+
+        .btn-next:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(138, 43, 226, 0.5);
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, var(--accent), #ff1a6c);
+            color: white;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(255, 20, 147, 0.5);
+        }
+
+        .btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        /* Progress Bar */
+        .progress-container {
+            width: 100%;
+            height: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 5px;
+            margin: 30px 0;
+            overflow: hidden;
+            box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            border-radius: 5px;
+            width: 0%;
+            transition: width 0.7s ease;
+            box-shadow: 0 0 20px rgba(138, 43, 226, 0.7);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        /* Results Section */
+        .results-section {
+            text-align: center;
+            padding: 50px;
+        }
+
+        .results-title {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 30px;
+            font-family: 'Montserrat', sans-serif;
+            background: linear-gradient(135deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .score-container {
+            background: rgba(0, 0, 0, 0.3);
+            border-radius: 25px;
+            padding: 40px;
+            margin: 40px 0;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .score-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg, transparent, rgba(138, 43, 226, 0.1), transparent);
+            z-index: -1;
+        }
+
+        .score-percentage {
+            font-size: 5rem;
+            font-weight: 900;
+            margin: 25px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary), var(--accent), var(--success));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Montserrat', sans-serif;
+            animation: pulse 2s infinite;
+            text-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+        }
+
+        .score-text {
+            font-size: 1.8rem;
+            margin-bottom: 20px;
+            color: var(--light);
+            font-weight: 600;
+        }
+
+        .score-message {
+            font-size: 1.5rem;
+            color: var(--gray);
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .btn-restart {
+            background: linear-gradient(135deg, var(--success), #00a8cc);
+            color: white;
+            margin-top: 40px;
+        }
+
+        .btn-restart:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 25px 50px rgba(0, 206, 209, 0.5);
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes gradientShift {
+            0% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+            100% {
+                background-position: 0% 50%;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-15px);
+            }
+            60% {
+                transform: translateY(-7px);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0) rotate(0deg);
+            }
+            50% {
+                transform: translateY(-25px) rotate(10deg);
+            }
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+            100% {
+                left: 100%;
+            }
+        }
+
+        /* Particles Background */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            background: var(--primary);
+            border-radius: 50%;
+            animation: float 10s infinite linear;
+            box-shadow: 0 0 20px currentColor;
+        }
+
+        /* Confetti Effect */
+        .confetti {
+            position: fixed;
+            width: 15px;
+            height: 15px;
+            background: var(--primary);
+            opacity: 0;
+            z-index: 1000;
+            animation: confettiFall 5s ease-in-out forwards;
+        }
+
+        @keyframes confettiFall {
+            0% {
+                transform: translateY(-100px) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(1000px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        /* Media Queries */
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .quiz-container {
+                padding: 30px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .question-text {
+                font-size: 1.3rem;
+            }
+            
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+            
+            .score-percentage {
+                font-size: 4rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            .option {
+                padding: 15px;
+            }
+            
+            .option-letter {
+                width: 35px;
+                height: 35px;
+                margin-right: 15px;
+            }
+            
+            .score-percentage {
+                font-size: 3.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="particles" id="particles"></div>
+    <div class="floating-elements">
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+        <div class="floating-element"></div>
+    </div>
+    
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <h1>NIEMIECKIE WYDARZENIA KULTURALNE</h1>
+                <p class="subtitle">Odkryj fascynujący świat niemieckich tradycji i świąt. Sprawdź swoją wiedzę w naszym ekskluzywnym quizie!</p>
+                <p class="author">Autor: Michał Frąckowiak</p>
+            </div>
+        </header>
+        
+        <main>
+            <div class="quiz-container">
+                <!-- Progress Bar -->
+                <div class="progress-container">
+                    <div class="progress-bar" id="progressBar"></div>
+                </div>
+                
+                <!-- User Info Section -->
+                <section class="quiz-section active" id="section-user-info">
+                    <div class="section-header">
+                        <div class="section-icon">👤</div>
+                        <h2 class="section-title">Twoje dane</h2>
+                    </div>
+                    
+                    <div class="user-info-form">
+                        <div class="form-group">
+                            <label class="form-label" for="firstName">Imię:</label>
+                            <input type="text" id="firstName" class="form-input" placeholder="Wprowadź swoje imię">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="lastName">Nazwisko:</label>
+                            <input type="text" id="lastName" class="form-input" placeholder="Wprowadź swoje nazwisko">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label" for="class">Klasa:</label>
+                            <input type="text" id="class" class="form-input" placeholder="Wprowadź swoją klasę">
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-next" id="startQuiz">
+                            Rozpocznij quiz <i class="fas fa-play"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Karnawał w Düsseldorfie -->
+                <section class="quiz-section" id="section-karnawal">
+                    <div class="section-header">
+                        <div class="section-icon">🥳</div>
+                        <h2 class="section-title">Karnawał w Düsseldorfie 2025</h2>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 1: Kiedy odbędzie się Karnawał w Düsseldorfie 2025?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>15–20 lutego 2025</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>22–30 stycznia 2025</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>1–7 marca 2025</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>10–17 grudnia 2025</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 2: Co można znaleźć na karnawale w Düsseldorfie?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Parady, piwo, kiełbasy, kostiumy</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Tylko koncerty muzyczne</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Tylko jarmarki bożonarodzeniowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Wyłącznie spektakle teatralne</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 3: Do czego zachęcają organizatorzy karnawału?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Do przygotowania własnego przebrania</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Do pozostania w domu</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Do udziału tylko w koncercie</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Do kupowania prezentów świątecznych</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-next" id="nextToJarmarki">
+                            Następna sekcja <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Jarmarki Bożonarodzeniowe -->
+                <section class="quiz-section" id="section-jarmarki">
+                    <div class="section-header">
+                        <div class="section-icon">🎄</div>
+                        <h2 class="section-title">Weihnachtsmarkt – jarmarki bożonarodzeniowe</h2>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 4: Czym są Weihnachtsmärkte?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Festiwalem piwa</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Świątecznymi targami w okresie Adwentu</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Karnawałowymi zabawami</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Letnimi koncertami</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 5: W jakich miastach odbywają się Weihnachtsmärkte?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Berlin, Monachium, Lipsk, Drezno</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Paryż, Rzym, Madryt</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Warszawa, Kraków, Gdańsk</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Oslo, Sztokholm, Helsinki</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 6: Od kiedy do kiedy trwa jarmark w Lipsku w 2024 roku?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>1–24 grudnia 2024</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>26 listopada – 23 grudnia 2024</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>15 grudnia – 6 stycznia 2025</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>5–20 listopada 2024</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 7: Jakie atrakcje spotkasz na Weihnachtsmarkt?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Grzane wino, rękodzieło, pierniki, koncerty</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Pokazy fajerwerków i zawody sportowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Warsztaty komputerowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Tylko sklepy z ubraniami</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nowe pytania związane z plakatami -->
+                    <div class="question">
+                        <p class="question-text">Pytanie 8: Jakie kolory dominują na plakatach promujących Weihnachtsmarkt?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Różowe i fioletowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Czerwone, zielone i złote</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Niebieskie i srebrne</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Żółte i pomarańczowe</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 9: Co najczęściej przedstawiają plakaty Weihnachtsmarkt?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Piękne krajobrazy górskie</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Świąteczne ozdoby, choinki i stragany</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Zabytkowe budynki</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Sportowców podczas zawodów</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-next" id="nextToWalpurgia">
+                            Następna sekcja <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Noc Walpurgi -->
+                <section class="quiz-section" id="section-walpurgia">
+                    <div class="section-header">
+                        <div class="section-icon">🔥</div>
+                        <h2 class="section-title">Noc Walpurgi 2026</h2>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 10: Kiedy odbywa się Noc Walpurgi 2026?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>30 marca – 1 kwietnia</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>31 października – 1 listopada</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>30 kwietnia – 1 maja</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>15–16 czerwca</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 11: Gdzie odbywa się Noc Walpurgi?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Góra Brocken w mieście Wernigerode</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Berlin, Alexanderplatz</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Hamburg, port</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Monachium, Marienplatz</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 12: Co dzieje się podczas Nocy Walpurgi?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Rozpalanie ognia, sabaty, tańce przy bębnach, zaklęcia</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Świąteczne zakupy</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Koncert muzyki klasycznej</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Tylko procesje religijne</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nowe pytania związane z plakatami -->
+                    <div class="question">
+                        <p class="question-text">Pytanie 13: Jakie symbole najczęściej pojawiają się na plakatach Nocy Walpurgi?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Serduszka i kwiaty</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Czary, miotły i ogniska</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Anioły i dzwony</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Piłki i bramki</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 14: Jaki nastrój tworzą plakaty promujące Noc Walpurgi?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Radosny i rodzinny</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Tajemniczy i magiczny</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Romantyczny i spokojny</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Sportowy i dynamiczny</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-next" id="nextToOktoberfest">
+                            Następna sekcja <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Oktoberfest -->
+                <section class="quiz-section" id="section-oktoberfest">
+                    <div class="section-header">
+                        <div class="section-icon">🍻</div>
+                        <h2 class="section-title">Oktoberfest</h2>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 15: Od ilu lat obchodzony jest Oktoberfest?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Około 100 lat</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Ponad 200 lat</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>50 lat</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>300 lat</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 16: Kiedy rozpoczyna się Oktoberfest?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>W pierwszy weekend września</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>W trzeci weekend września</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>W ostatni weekend października</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>1 listopada</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 17: Kiedy kończy się Oktoberfest?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>1 stycznia</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Pierwszej niedzieli października</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>31 grudnia</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>15 sierpnia</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 18: Co to jest „dirndl”?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Rodzaj tradycyjnego bawarskiego stroju dla kobiet</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Instrument muzyczny</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Specjalny rodzaj piwa</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Bawarska potrawa</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 19: Co to jest „lederhosen”?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Tradycyjne bawarskie spodnie skórzane dla mężczyzn</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Róg bawarski</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Regionalny deser</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Gatunek piwa</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 20: Jakie atrakcje towarzyszą Oktoberfest oprócz picia piwa?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Parady i muzyka ludowa</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Kino plenerowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Pokazy fajerwerków nad Renem</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Konkursy kulinarne</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nowe pytania związane z plakatami -->
+                    <div class="question">
+                        <p class="question-text">Pytanie 21: Jakie elementy zawsze znajdują się na plakatach Oktoberfest?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Piękne widoki na Alpy</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Kufle piwa i bawarskie symbole</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Zabytkowe samochody</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Postacie z bajek</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 22: Jaki napis zawsze towarzyszy plakatom Oktoberfest?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>"Frohe Weihnachten"</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>"O'zapft is!"</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>"Gute Reise"</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>"Alles Gute"</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-next" id="nextToBerlinale">
+                            Następna sekcja <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Berlinale -->
+                <section class="quiz-section" id="section-berlinale">
+                    <div class="section-header">
+                        <div class="section-icon">🎬</div>
+                        <h2 class="section-title">Berlinale</h2>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 23: Jak nazywa się nagroda przyznawana m.in. za reżyserię, scenariusz i role aktorskie?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Brązowy Niedźwiedź</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Srebrny Niedźwiedź</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Kryształowa Palma</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Złoty Orzeł</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 24: Gdzie głównie odbywa się Berlinale?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>W Monachium na Marienplatz</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>W Berlinie w okolicach placu Poczdamskiego</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>W Hamburgu w porcie</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>W Lipsku na rynku</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 25: Jakie dodatkowe wydarzenia towarzyszą Berlinale?</p>
+                        <div class="options">
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Warsztaty i spotkania dla młodych filmowców</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Konkurs gotowania</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Festiwal muzyki klasycznej</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Pokazy iluzji</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 26: W którym roku Małgorzata Szumowska otrzymała Srebrnego Niedźwiedzia za film Body (Ciało)?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>2013</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>2015</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>2017</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>2018</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 27: Kto otrzymał Srebrnego Niedźwiedzia za scenariusz filmu United States of Love?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Agnieszka Holland</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Krzysztof Zanussi</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Tomasz Wasilewski</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Paweł Pawlikowski</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 28: Za jaki film Agnieszka Holland otrzymała Srebrnego Niedźwiedzia w 2017 roku?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Twarz (Mug)</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Pokot (Spoor)</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Ciało (Body)</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Ida</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Nowe pytania związane z plakatami -->
+                    <div class="question">
+                        <p class="question-text">Pytanie 29: Jaki symbol zawsze pojawia się na plakatach Berlinale?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Kamera filmowa</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Niedźwiedź</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Złota palma</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Oskar</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="question">
+                        <p class="question-text">Pytanie 30: Jakie kolory dominują na plakatach Berlinale?</p>
+                        <div class="options">
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">A</span>
+                                    <span>Różowe i fioletowe</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="true">
+                                <label class="option-label">
+                                    <span class="option-letter">B</span>
+                                    <span>Czerwone, białe i czarne</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">C</span>
+                                    <span>Niebieskie i zielone</span>
+                                </label>
+                            </div>
+                            <div class="option" data-correct="false">
+                                <label class="option-label">
+                                    <span class="option-letter">D</span>
+                                    <span>Żółte i pomarańczowe</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="navigation-buttons">
+                        <button class="btn btn-submit" id="submitQuiz">
+                            Zakończ quiz <i class="fas fa-check-circle"></i>
+                        </button>
+                    </div>
+                </section>
+                
+                <!-- Results Section -->
+                <section class="quiz-section" id="section-results">
+                    <div class="results-section">
+                        <h2 class="results-title">Twój wynik</h2>
+                        
+                        <div class="score-container">
+                            <div class="score-percentage" id="finalPercentage">0%</div>
+                            <p class="score-text" id="finalScore">0/30 poprawnych odpowiedzi</p>
+                            <p class="score-text" id="userInfo"></p>
+                            <p class="score-message" id="finalMessage"></p>
+                        </div>
+                        
+                        <button class="btn btn-restart" id="restartQuiz">
+                            <i class="fas fa-redo"></i> Rozpocznij quiz od nowa
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Tworzenie cząsteczek w tle
+            createParticles();
+            
+            // Zmienne globalne
+            const totalQuestions = 30;
+            const totalSections = 6;
+            let currentSection = 0;
+            let userAnswers = {};
+            
+            // Elementy DOM
+            const progressBar = document.getElementById('progressBar');
+            const sections = document.querySelectorAll('.quiz-section');
+            const options = document.querySelectorAll('.option');
+            const nextButtons = document.querySelectorAll('.btn-next');
+            const startButton = document.getElementById('startQuiz');
+            const submitButton = document.getElementById('submitQuiz');
+            const restartButton = document.getElementById('restartQuiz');
+            
+            // Inicjalizacja quizu
+            initializeQuiz();
+            
+            function initializeQuiz() {
+                // Obsługa zaznaczania odpowiedzi
+                options.forEach(option => {
+                    option.addEventListener('click', function() {
+                        if (this.closest('.quiz-section').classList.contains('active')) {
+                            const question = this.closest('.question');
+                            const questionId = getQuestionId(question);
+                            
+                            // Usuń zaznaczenie z innych opcji w tym samym pytaniu
+                            question.querySelectorAll('.option').forEach(opt => {
+                                opt.classList.remove('selected');
+                            });
+                            
+                            // Zaznacz aktualną opcję
+                            this.classList.add('selected');
+                            
+                            // Zapisz odpowiedź użytkownika
+                            userAnswers[questionId] = this.getAttribute('data-correct') === 'true';
+                            
+                            // Aktualizuj pasek postępu
+                            updateProgressBar();
+                        }
+                    });
+                });
+                
+                // Obsługa przycisku rozpoczęcia quizu
+                startButton.addEventListener('click', function() {
+                    const firstName = document.getElementById('firstName').value;
+                    const lastName = document.getElementById('lastName').value;
+                    const userClass = document.getElementById('class').value;
+                    
+                    if (!firstName || !lastName || !userClass) {
+                        alert('Proszę wypełnić wszystkie pola!');
+                        return;
+                    }
+                    
+                    navigateToSection(1);
+                });
+                
+                // Obsługa przycisków nawigacji
+                nextButtons.forEach(button => {
+                    button.addEventListener('click', function() {
+                        if (this.id === 'nextToJarmarki') {
+                            navigateToSection(2);
+                        } else if (this.id === 'nextToWalpurgia') {
+                            navigateToSection(3);
+                        } else if (this.id === 'nextToOktoberfest') {
+                            navigateToSection(4);
+                        } else if (this.id === 'nextToBerlinale') {
+                            navigateToSection(5);
+                        }
+                    });
+                });
+                
+                // Obsługa przycisku zakończenia quizu
+                submitButton.addEventListener('click', function() {
+                    calculateResults();
+                    navigateToSection(6);
+                });
+                
+                // Obsługa przycisku restartu
+                restartButton.addEventListener('click', function() {
+                    resetQuiz();
+                    navigateToSection(0);
+                });
+                
+                // Aktualizuj pasek postępu na starcie
+                updateProgressBar();
+            }
+            
+            function navigateToSection(sectionIndex) {
+                // Ukryj aktualną sekcję
+                sections[currentSection].classList.remove('active');
+                
+                // Pokaż nową sekcję
+                sections[sectionIndex].classList.add('active');
+                
+                // Zaktualizuj aktualną sekcję
+                currentSection = sectionIndex;
+                
+                // Aktualizuj pasek postępu
+                updateProgressBar();
+            }
+            
+            function getQuestionId(questionElement) {
+                const section = questionElement.closest('.quiz-section').id;
+                const questionIndex = Array.from(questionElement.parentNode.children).indexOf(questionElement);
+                return `${section}-${questionIndex}`;
+            }
+            
+            function updateProgressBar() {
+                const answeredQuestions = Object.keys(userAnswers).length;
+                const progress = (answeredQuestions / totalQuestions) * 100;
+                progressBar.style.width = `${progress}%`;
+            }
+            
+            function calculateResults() {
+                let correctCount = 0;
+                
+                // Policz poprawne odpowiedzi
+                Object.values(userAnswers).forEach(isCorrect => {
+                    if (isCorrect) correctCount++;
+                });
+                
+                // Oblicz procent
+                const percentage = Math.round((correctCount / totalQuestions) * 100);
+                
+                // Pobierz dane użytkownika
+                const firstName = document.getElementById('firstName').value;
+                const lastName = document.getElementById('lastName').value;
+                const userClass = document.getElementById('class').value;
+                
+                // Ustaw wyniki w UI
+                document.getElementById('finalPercentage').textContent = `${percentage}%`;
+                document.getElementById('finalScore').textContent = `${correctCount}/${totalQuestions} poprawnych odpowiedzi`;
+                document.getElementById('userInfo').textContent = `${firstName} ${lastName}, ${userClass}`;
+                
+                // Ustaw wiadomość w zależności od wyniku
+                const messageElement = document.getElementById('finalMessage');
+                if (percentage === 100) {
+                    messageElement.textContent = 'Perfekcyjnie! Jesteś ekspertem od niemieckich wydarzeń kulturalnych!';
+                    createConfetti();
+                } else if (percentage >= 80) {
+                    messageElement.textContent = 'Bardzo dobry wynik! Znacznie powyżej średniej!';
+                } else if (percentage >= 60) {
+                    messageElement.textContent = 'Dobry wynik! Kilka pytań wymaga jeszcze powtórki.';
+                } else if (percentage >= 40) {
+                    messageElement.textContent = 'Nieźle, ale możesz lepiej!';
+                } else {
+                    messageElement.textContent = 'Warto powtórzyć materiał o niemieckich wydarzeniach kulturalnych.';
+                }
+            }
+            
+            function resetQuiz() {
+                // Zresetuj odpowiedzi użytkownika
+                userAnswers = {};
+                
+                // Zresetuj zaznaczenia
+                options.forEach(option => {
+                    option.classList.remove('selected');
+                });
+                
+                // Zresetuj pasek postępu
+                updateProgressBar();
+            }
+            
+            function createParticles() {
+                const particlesContainer = document.getElementById('particles');
+                const particleCount = 80;
+                
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.classList.add('particle');
+                    
+                    // Losowe właściwości
+                    const size = Math.random() * 6 + 3;
+                    const posX = Math.random() * 100;
+                    const posY = Math.random() * 100;
+                    const delay = Math.random() * 15;
+                    const duration = Math.random() * 15 + 15;
+                    
+                    particle.style.width = `${size}px`;
+                    particle.style.height = `${size}px`;
+                    particle.style.left = `${posX}%`;
+                    particle.style.top = `${posY}%`;
+                    particle.style.animationDelay = `${delay}s`;
+                    particle.style.animationDuration = `${duration}s`;
+                    
+                    // Losowy kolor
+                    const colors = ['#8A2BE2', '#4B0082', '#FF1493', '#00CED1'];
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    particle.style.background = color;
+                    particle.style.color = color;
+                    
+                    particlesContainer.appendChild(particle);
+                }
+            }
+            
+            // Funkcja do tworzenia konfetti
+            function createConfetti() {
+                const confettiCount = 150;
+                const colors = ['#8A2BE2', '#4B0082', '#FF1493', '#00CED1', '#ffffff'];
+                
+                for (let i = 0; i < confettiCount; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.classList.add('confetti');
+                    
+                    // Losowe właściwości konfetti
+                    const size = Math.random() * 15 + 5;
+                    const posX = Math.random() * 100;
+                    const delay = Math.random() * 5;
+                    const duration = Math.random() * 3 + 2;
+                    const color = colors[Math.floor(Math.random() * colors.length)];
+                    
+                    confetti.style.width = `${size}px`;
+                    confetti.style.height = `${size}px`;
+                    confetti.style.left = `${posX}%`;
+                    confetti.style.background = color;
+                    confetti.style.animationDelay = `${delay}s`;
+                    confetti.style.animationDuration = `${duration}s`;
+                    
+                    document.body.appendChild(confetti);
+                    
+                    // Usuń konfetti po zakończeniu animacji
+                    setTimeout(() => {
+                        confetti.remove();
+                    }, 5000);
+                }
+            }
+        });
+    </script>
+</body>
+</html>
